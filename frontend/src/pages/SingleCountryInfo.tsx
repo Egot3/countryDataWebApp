@@ -1,28 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import axios from "axios"
-import { Country } from "../App"
-import { CountryEXPANDED } from "../components/CountryExpanded"
+import CountryEXPANDED from "../components/CountryEXPANDED.tsx"
+import type { Country_EXPANDED } from "../types/Country_EXPANDED.ts"
 
-interface Country_EXPANDED extends Country{
-	independent: boolean
-	unionMember: boolean
-	subregion: string
-	landlocked: bool
-	latlng: number[]
-	borders: string[]
-}
-//Independent bool       `json:"independent"`
-//UnionMember bool       `json:"unMember"`
-//Subregion   string     `json:"subregion"`
-//Landlocked  bool       `json:"landlocked"`
-//Latlng      [2]float64 `json:"latlng"`
-//Borders     []string   `json:"borders"`
 
-const SingleCountryInfo = (countryName) => {
-	const [countryDataEXPANDED, setCountryDataExpanded] = useState<Country_EXPANDED>()
+const SingleCountryInfo = ({ countryName, setter }) => {
+	const [countryDataEXPANDED, setCountryDataEXPANDED] = useState<Country_EXPANDED>()
 
 	useEffect(()=>{
 		const fetchResponse = async () => {
+			console.log(countryName)
 			const response = await axios.get<Country[]>(`http://localhost:8080/countries/${countryName}`)	
 			setCountryDataEXPANDED(response.data)
 		}	
@@ -30,8 +17,10 @@ const SingleCountryInfo = (countryName) => {
 		fetchResponse()
 	},[])
 	return(
-		<CountryEXPANDED countryData=countryDataEXPANDED/>
+		<>
+		{!!countryDataEXPANDED && <CountryEXPANDED countryData={countryDataEXPANDED} setter={setter}/>}
+		</>
 	)
 }
 
-export SingleCountryInfo
+export default SingleCountryInfo

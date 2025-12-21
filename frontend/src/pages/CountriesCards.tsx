@@ -1,10 +1,10 @@
 import Country from "../components/Country"
 import { useState } from "react"
 
-const CountriesCards = ({ countriesData }) => {
+const CountriesCards = ({ countriesData, setter }) => {
 	const [filterType, setFilterType] = useState<string>("name")
 	const [filterPattern, setFilterPattern] = useState<string>("")
-	const [order, setOrder] = useState<string>("ASC")	//тот момент осознания, когда понял, что не нужно это делать булом(нечитаемо потом)
+	const [order, setOrder] = useState<string>("ASC")	//тот момент, когда понял, что не нужно это делать булом(нечитаемо потом)
 	const [regionToFilter, setRegionToFilter] = useState<string>("dontUse")
 	var allRegions = new Set() //чтобы не пересчитывать после ре-рендера
 	countriesData.forEach((coutry)=>allRegions.add(coutry.region))
@@ -41,7 +41,10 @@ const CountriesCards = ({ countriesData }) => {
 		<div>
 		<label>
 			{"Filter by:"}
-			<select name="filterBy" onChange={(event)=>{setFilterType(event.target.value)}}>
+			<select name="filterBy" onChange={(event)=>{
+				setFilterType(event.target.value)
+				event.target.value!="name" ? setFilterPattern("") : null
+			}}>
 				<option value="name" defaultValue>By name</option>
 				<option value="population">By population</option>
 				<option value="area">By area</option>
@@ -57,9 +60,9 @@ const CountriesCards = ({ countriesData }) => {
 			</select>
 		</label>
 		</div>
-
+		<div className={"cardHolder"}>
 		{countriesData
-			.filter(country=>country.name.common.toLowerCase().includes(filterPattern.toLowerCase()))
+			
 			.sort((a,b)=>{
 			switch (filterType){
 			case "name":
@@ -68,17 +71,19 @@ const CountriesCards = ({ countriesData }) => {
 			: b.name.common.localeCompare(a.name.common)
 			
 			case "population":
+				
 				return order === "ASC"
 			? a.population - b.population
 			: b.population - a.population
 			
+
 			case "area":
 				return order === "ASC"
 			? a.area - b.area
 			: b.area - a.area
 			}
 			})
-			
+			.filter(country=>country.name.common.toLowerCase().includes(filterPattern.toLowerCase()))
 			.filter(country => 
 				(
 				regionToFilter==="dontUse" ? true 
@@ -87,9 +92,10 @@ const CountriesCards = ({ countriesData }) => {
 			       )
 			
 			.map((countryData)=>{
-			console.log(countryData.name.common)
-			return <Country countryData={countryData} key={countryData.name.common}/>
+			
+			return <Country countryData={countryData} setter={setter} key={countryData.name.common}/>
 		})}
+		</div>
 		</>
 	)
 }

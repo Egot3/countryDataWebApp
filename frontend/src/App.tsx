@@ -1,15 +1,9 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import CountriesCards from "./pages/CountriesCards"
+import SingleCountryInfo from "./pages/SingleCountryInfo.tsx"
+import { type Country } from "./types/Country"
 
-export interface Country{
-	name: Record<string, any>
-	capital: string[]//в go наоборот
-	region: string
-	population: number
-	area: number
-	flag: string
-}
 
 function App() {
   const [countriesData, setCountriesData] = useState<Country[]>([])
@@ -26,12 +20,11 @@ function App() {
 	},[])
 
   return (
-    <>
-    	{!!countryChosen && <SingleCountryInfo countryName={countryChosen}/>}
+    <div style={{height:"100vh", width:"99.5vw"}}>
+    	{!!countryChosen && <SingleCountryInfo countryName={countryChosen} setter={setCountryChosen}/>}
 	<CountriesCards countriesData={countriesData} setter={setCountryChosen}/>
-    </>
+    </div>
   )
 }
 
 export default App
-

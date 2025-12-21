@@ -1,7 +1,10 @@
 
 const Country = ({ countryData, setter }) => {
 	return(
-	<button onClick={()=>setter(countryData.name.common)}>
+	<button onClick={()=>{
+		console.log(countryData.name.common)
+		setter(countryData.name.common)
+	}}>
 	<div>
 		<span>
 			<span>{countryData.flag}</span>

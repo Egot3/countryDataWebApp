@@ -23,7 +23,7 @@ a:hover {
 }
 
 body {
-  margin: 0;
+  margin: 0.5rem;
   display: flex;
   place-items: center;
   min-width: 320px;
@@ -54,15 +54,45 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+.EXPANDEDHolder{
+	background-color: #1a1a1a;
+	display: grid;
+	grid-template-columns: 1.5fr 4fr;
+}
+
+.gutter{
+	background-color: #242424;
+	border-radius: 3rem 0 0 3rem;
+	padding: 1rem 0 0 1rem;
+}
+.gutter > hr{
+	margin-left: -1rem;
+}
+.ticket{
+	display:grid;
+	border-radius: 0 3rem 3rem 0;
+	padding: 1rem;
+	grid-template-columns: 1fr 1fr;
+}
+
+.cardHolder{
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr;
+	padding: 0.1rem;
+}
+.cardHolder > button {
+	margin: 0.1rem;
+}
+
 @media (prefers-color-scheme: light) {
-  :root {
+  :root, gutter {
     color: #213547;
     background-color: #ffffff;
   }
   a:hover {
     color: #747bff;
   }
-  button {
+  button, EXPANDEDHolder {
     background-color: #f9f9f9;
   }
 }
